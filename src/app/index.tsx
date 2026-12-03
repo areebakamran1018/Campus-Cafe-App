@@ -1,14 +1,45 @@
 
-import { View, Text, FlatList, StyleSheet } from "react-native";
+import { FlatList, StyleSheet, Text, View } from "react-native";
+import MenuCard from "../components/MenuCard";
+
+type MenuItem = {
+  id: string;
+  name: string;
+  price: number;
+  details?: string;
+};
 
 export default function HomeScreen() {
 
-  const menuItems = [
-    { id: "1", name: "Burger", price: 120 },
-    { id: "2", name: "Pizza", price: 250 },
-    { id: "3", name: "Sandwich", price: 100 },
-    { id: "4", name: "Fries", price: 80 },
-    { id: "5", name: "Zinger Burger", price: 180 },
+  const menuItems: MenuItem[] = [
+    {
+      id: "1",
+      name: "Burger",
+      price: 120,
+      details: "Fresh chicken burger",
+    },
+    {
+      id: "2",
+      name: "Pizza",
+      price: 250,
+      details: "Cheese pizza",
+    },
+    {
+      id: "3",
+      name: "Sandwich",
+      price: 100,
+    },
+    {
+      id: "4",
+      name: "Fries",
+      price: 80,
+      details: "Crispy potato fries",
+    },
+    {
+      id: "5",
+      name: "Zinger Burger",
+      price: 180,
+    },
   ];
 
   return (
@@ -24,13 +55,14 @@ export default function HomeScreen() {
         data={menuItems}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
-          <View style={styles.item}>
-            <Text>{item.name}</Text>
-            <Text>Rs. {item.price}</Text>
-          </View>
+          <MenuCard
+            name={item.name}
+            price={item.price}
+            details={item.details}
+          />
         )}
         ListEmptyComponent={
-          <Text>No items found</Text>
+          <Text style={styles.empty}>No items found</Text>
         }
       />
 
@@ -57,12 +89,8 @@ const styles = StyleSheet.create({
     marginVertical: 20,
   },
 
-  item: {
-    padding: 15,
-    borderWidth: 1,
-    borderColor: "gray",
-    marginBottom: 10,
-    flexDirection: "row",
-    justifyContent: "space-between",
+  empty: {
+    fontSize: 16,
+    textAlign: "center",
   },
 });
