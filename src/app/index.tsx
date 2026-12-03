@@ -1,5 +1,13 @@
 
-import { FlatList, StyleSheet, Text, View } from "react-native";
+import { useState } from "react";
+import {
+  View,
+  Text,
+  FlatList,
+  StyleSheet,
+  Button,
+} from "react-native";
+
 import MenuCard from "../components/MenuCard";
 
 type MenuItem = {
@@ -42,6 +50,19 @@ export default function HomeScreen() {
     },
   ];
 
+  const [orderCount, setOrderCount] = useState(0);
+  const [total, setTotal] = useState(0);
+
+  const handleAddToOrder = (price: number) => {
+    setOrderCount((previous) => previous + 1);
+    setTotal((previous) => previous + price);
+  };
+
+  const handleClear = () => {
+    setOrderCount(0);
+    setTotal(0);
+  };
+
   return (
     <View style={styles.container}>
 
@@ -59,10 +80,29 @@ export default function HomeScreen() {
             name={item.name}
             price={item.price}
             details={item.details}
+            onPress={() => handleAddToOrder(item.price)}
           />
         )}
         ListEmptyComponent={
           <Text style={styles.empty}>No items found</Text>
+        }
+        ListFooterComponent={
+          <View style={styles.orderBox}>
+            <Text style={styles.orderHeading}>Your Order</Text>
+
+            <Text style={styles.orderText}>
+              Items: {orderCount}
+            </Text>
+
+            <Text style={styles.orderText}>
+              Total: Rs. {total}
+            </Text>
+
+            <Button
+              title="Clear Order"
+              onPress={handleClear}
+            />
+          </View>
         }
       />
 
@@ -92,5 +132,25 @@ const styles = StyleSheet.create({
   empty: {
     fontSize: 16,
     textAlign: "center",
+  },
+
+  orderBox: {
+    borderWidth: 1,
+    borderColor: "gray",
+    padding: 15,
+    marginTop: 10,
+    marginBottom: 20,
+    borderRadius: 8,
+  },
+
+  orderHeading: {
+    fontSize: 22,
+    fontWeight: "bold",
+    marginBottom: 10,
+  },
+
+  orderText: {
+    fontSize: 18,
+    marginBottom: 8,
   },
 });
